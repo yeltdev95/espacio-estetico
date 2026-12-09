@@ -1,0 +1,1142 @@
+/* ==========================================================================
+   Espacio Estético Nancy Lucena — Botanical-Mineral Editorial System
+   ========================================================================== */
+
+:root {
+    color-scheme: light;
+    --canopy: #14381E;
+    --canopy-deep: #0E2915;
+    --leaf: #247813;
+    --leaf-hover: #1B5D0E;
+    --sage-tint: #C6DFBD;
+    --sage-border: rgba(198, 223, 189, 0.24);
+    --alabaster: #F5F6F2;
+    --mist: #E6EDE4;
+    --chalk: #FFFFFF;
+    --ink: #132217;
+    --ink-muted: #3F5445;
+    --hairline: rgba(19, 34, 23, 0.14);
+    --hairline-strong: rgba(19, 34, 23, 0.26);
+
+    --font-display: "Marcellus", Georgia, serif;
+    --font-sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --radius-card: 14px;
+    --radius-control: 10px;
+    --shadow-soft: 0 22px 48px -18px rgba(14, 41, 21, 0.22);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Browser Surface Theming */
+::selection {
+    background-color: var(--canopy);
+    color: var(--chalk);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--ink);
+    background-color: var(--alabaster);
+    caret-color: var(--leaf);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--alabaster);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #A9BE9F;
+    border-radius: 999px;
+    border: 2px solid var(--alabaster);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--leaf);
+}
+
+h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.14;
+    color: var(--ink);
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 0.22em;
+}
+
+:focus-visible {
+    outline: 2px solid var(--leaf);
+    outline-offset: 3px;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 2000;
+    background: var(--canopy);
+    color: var(--chalk);
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    border-radius: var(--radius-control);
+}
+
+/* ==========================================================================
+   Header / Navigation
+   ========================================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(20, 56, 30, 0.12);
+    box-shadow: 0 8px 24px -18px rgba(14, 41, 21, 0.22);
+}
+
+.site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-height: 76px;
+    padding-block: 0.55rem;
+}
+
+.brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+    color: var(--ink);
+    min-width: 0;
+}
+
+.brand-lockup__emblem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #EEF5EC;
+    border: 1px solid rgba(36, 120, 19, 0.18);
+    border-radius: 12px;
+    padding: 6px 8px;
+    transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+
+.brand-lockup:hover .brand-lockup__emblem {
+    background-color: #E3EFE0;
+    border-color: rgba(36, 120, 19, 0.32);
+}
+
+.brand-lockup__img {
+    height: 44px;
+    width: auto;
+    display: block;
+}
+
+.brand-lockup__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+}
+
+.brand-lockup__name {
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    color: var(--canopy);
+    letter-spacing: -0.015em;
+}
+
+.brand-lockup__sub {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--leaf);
+}
+
+.site-nav-desktop {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.site-nav-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.site-nav-link:hover,
+.site-nav-link:focus-visible {
+    background-color: #EAF2E7;
+    color: var(--canopy);
+}
+
+.site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+}
+
+.mobile-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(20, 56, 30, 0.2);
+    background-color: #F2F7F0;
+    color: var(--canopy);
+    border-radius: 11px;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+
+.mobile-menu-toggle:hover,
+.mobile-menu-toggle:focus-visible {
+    background-color: #E3EFE0;
+    border-color: var(--leaf);
+}
+
+.mobile-menu-toggle[aria-expanded="false"] .mobile-menu-toggle__close,
+.mobile-menu-toggle[aria-expanded="true"] .mobile-menu-toggle__open {
+    display: none;
+}
+
+.mobile-nav-panel {
+    background-color: var(--chalk);
+    border-top: 1px solid var(--hairline);
+    box-shadow: 0 18px 36px -18px rgba(14, 41, 21, 0.25);
+}
+
+.mobile-nav-panel[hidden] {
+    display: none;
+}
+
+.mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+.mobile-nav-link {
+    display: block;
+    padding: 0.72rem 0.9rem;
+    border-radius: var(--radius-control);
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link:focus-visible {
+    background-color: #EAF2E7;
+    color: var(--canopy);
+}
+
+.mobile-nav-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+@media (max-width: 991.98px) {
+    .site-nav-desktop,
+    .site-header .site-header__ig {
+        display: none;
+    }
+
+    .mobile-menu-toggle {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .site-header__inner {
+        gap: 0.75rem;
+    }
+
+    .brand-lockup {
+        gap: 0.65rem;
+    }
+
+    .brand-lockup__emblem {
+        padding: 5px 6px;
+    }
+
+    .brand-lockup__img {
+        height: 36px;
+    }
+
+    .brand-lockup__name {
+        font-size: 1.12rem;
+    }
+
+    .brand-lockup__sub {
+        font-size: 0.72rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .site-header .site-header__cta {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   Buttons & Controls
+   ========================================================================== */
+
+.btn-espacio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    padding: 0.85rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.24s var(--ease-out), border-color 0.24s var(--ease-out), color 0.24s var(--ease-out), transform 0.24s var(--ease-out);
+    white-space: nowrap;
+}
+
+.btn-espacio:active {
+    transform: translateY(1px);
+}
+
+.btn-espacio--primary {
+    background-color: var(--leaf);
+    color: var(--chalk);
+}
+
+.btn-espacio--primary:hover,
+.btn-espacio--primary:focus-visible {
+    background-color: var(--leaf-hover);
+    color: var(--chalk);
+}
+
+.btn-espacio--soft {
+    background-color: #EEF5EC;
+    border-color: rgba(36, 120, 19, 0.18);
+    color: var(--canopy);
+}
+
+.btn-espacio--soft:hover,
+.btn-espacio--soft:focus-visible {
+    background-color: #DCEBD7;
+    border-color: rgba(36, 120, 19, 0.35);
+    color: var(--canopy-deep);
+}
+
+.btn-espacio--light {
+    background-color: var(--chalk);
+    color: var(--canopy);
+}
+
+.btn-espacio--light:hover,
+.btn-espacio--light:focus-visible {
+    background-color: var(--sage-tint);
+    color: var(--canopy-deep);
+}
+
+.btn-espacio--outline {
+    background-color: transparent;
+    border-color: var(--hairline-strong);
+    color: var(--ink);
+}
+
+.btn-espacio--outline:hover,
+.btn-espacio--outline:focus-visible {
+    background-color: var(--canopy);
+    border-color: var(--canopy);
+    color: var(--chalk);
+}
+
+.btn-espacio--outline-light {
+    background-color: transparent;
+    border-color: var(--sage-border);
+    color: var(--chalk);
+}
+
+.btn-espacio--outline-light:hover,
+.btn-espacio--outline-light:focus-visible {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: var(--sage-tint);
+    color: var(--chalk);
+}
+
+.btn-espacio--sm {
+    padding: 0.55rem 1.05rem;
+    font-size: 0.875rem;
+}
+
+.icon-svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   1. Full-Bleed Split Hero (#inicio)
+   ========================================================================== */
+
+.hero-split {
+    background-color: var(--canopy);
+    color: var(--chalk);
+}
+
+.hero-split__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    min-height: clamp(560px, 84vh, 780px);
+}
+
+.hero-split__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(3rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 5rem) clamp(3rem, 6vw, 5.5rem) max(1.5rem, calc((100vw - 1320px) / 2 + 1.5rem));
+}
+
+.hero-split__title {
+    font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+    color: var(--chalk);
+    margin: 0 0 1.25rem;
+    max-width: 15ch;
+}
+
+.hero-split__lead {
+    color: var(--sage-tint);
+    font-size: 1.08rem;
+    max-width: 50ch;
+    margin: 0 0 2rem;
+}
+
+.hero-booking-bar {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--sage-border);
+    border-radius: var(--radius-card);
+    padding: 0.9rem;
+    max-width: 580px;
+}
+
+.hero-booking-bar__label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--sage-tint);
+    margin-bottom: 0.5rem;
+}
+
+.hero-booking-bar__controls {
+    display: flex;
+    gap: 0.65rem;
+    align-items: stretch;
+}
+
+.hero-booking-bar__select {
+    flex: 1 1 auto;
+    min-width: 0;
+    background-color: var(--chalk);
+    color: var(--ink);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.78rem 1.15rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    font-family: var(--font-sans);
+}
+
+.hero-booking-bar__select:focus-visible {
+    outline: 2px solid var(--sage-tint);
+    outline-offset: 2px;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.75rem;
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sage-border);
+    color: var(--sage-tint);
+    font-size: 0.92rem;
+}
+
+.hero-meta__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.hero-split__media {
+    position: relative;
+    min-height: 340px;
+    overflow: hidden;
+    background-color: var(--canopy-deep);
+}
+
+.hero-split__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 991.98px) {
+    .hero-split__grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .hero-split__content {
+        padding: 3rem 1.25rem;
+    }
+
+    .hero-split__media {
+        height: 360px;
+        order: -1;
+    }
+
+    .hero-booking-bar__controls {
+        flex-direction: column;
+    }
+
+    .hero-booking-bar__controls .btn-espacio {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   2. Servicios (#servicios) — Tabbed Editorial Dossier
+   ========================================================================== */
+
+.section-pad {
+    padding-block: clamp(4.25rem, 7vw, 6.5rem);
+}
+
+.section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.section-title {
+    font-size: clamp(2rem, 3.3vw, 2.9rem);
+    margin: 0;
+}
+
+.section-desc {
+    color: var(--ink-muted);
+    max-width: 54ch;
+    margin: 0.75rem 0 0;
+}
+
+.pillar-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+
+.pillar-tab {
+    background: transparent;
+    color: var(--ink-muted);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 999px;
+    padding: 0.68rem 1.3rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.22s var(--ease-out), color 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
+}
+
+.pillar-tab:hover {
+    border-color: var(--canopy);
+    color: var(--ink);
+}
+
+.pillar-tab[aria-selected="true"] {
+    background-color: var(--canopy);
+    border-color: var(--canopy);
+    color: var(--chalk);
+}
+
+.pillar-panel[hidden] {
+    display: none;
+}
+
+.pillar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: start;
+}
+
+.pillar-visual {
+    position: sticky;
+    top: 104px;
+}
+
+.pillar-visual__frame {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background-color: var(--mist);
+}
+
+.pillar-visual__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.pillar-visual__summary {
+    margin: 1.25rem 0 0;
+    color: var(--ink-muted);
+    font-size: 0.98rem;
+}
+
+.pillar-dossier__title {
+    font-size: clamp(1.55rem, 2.3vw, 2rem);
+    margin: 0 0 1.25rem;
+}
+
+.treatment-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--hairline);
+}
+
+.treatment-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.treatment-row__body {
+    max-width: 58ch;
+}
+
+.treatment-row__name {
+    font-family: var(--font-display);
+    font-size: 1.22rem;
+    color: var(--ink);
+    margin: 0 0 0.35rem;
+}
+
+.treatment-row__detail {
+    color: var(--ink-muted);
+    font-size: 0.96rem;
+    margin: 0;
+}
+
+.treatment-row__actions {
+    flex-shrink: 0;
+    padding-top: 0.15rem;
+}
+
+@media (max-width: 991.98px) {
+    .pillar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pillar-visual {
+        position: static;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .treatment-row {
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+}
+
+/* ==========================================================================
+   3. Nancy Lucena (#especialista) — Asymmetric Mist Band
+   ========================================================================== */
+
+.specialist-section {
+    background-color: var(--mist);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+}
+
+.specialist-portrait-frame {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    max-width: 460px;
+    margin-inline: auto;
+    background-color: var(--alabaster);
+    border: 1px solid var(--hairline);
+}
+
+.specialist-portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.specialist-title {
+    font-size: clamp(2rem, 3.2vw, 2.85rem);
+    margin: 0 0 1rem;
+}
+
+.specialist-copy {
+    color: var(--ink-muted);
+    max-width: 60ch;
+    margin-bottom: 1.75rem;
+}
+
+.practice-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    border-top: 1px solid var(--hairline);
+}
+
+.practice-list__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.practice-list__icon {
+    color: var(--leaf);
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+.practice-list__title {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.practice-list__desc {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   4. Instagram Showcase (#instagram) — @espacioesteticove
+   ========================================================================== */
+
+.ig-header-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 2.25rem;
+}
+
+.ig-profile {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+}
+
+.ig-profile__avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--chalk);
+    border: 1px solid var(--hairline-strong);
+    padding: 0.45rem;
+    object-fit: contain;
+}
+
+.ig-profile__handle {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    margin: 0 0 0.2rem;
+}
+
+.ig-profile__bio {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+}
+
+.ig-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.reels-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.reel-card {
+    position: relative;
+    display: block;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    aspect-ratio: 9 / 14;
+    background-color: var(--canopy-deep);
+    text-decoration: none;
+    color: var(--chalk);
+}
+
+.reel-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s var(--ease-out);
+}
+
+.reel-card:hover .reel-card__img {
+    transform: scale(1.04);
+}
+
+.reel-card__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(14, 41, 21, 0.14) 0%, rgba(14, 41, 21, 0.18) 45%, rgba(14, 41, 21, 0.92) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.1rem;
+}
+
+.reel-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reel-card__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: rgba(14, 41, 21, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: var(--chalk);
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.reel-card__title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--chalk);
+    margin: 0 0 0.35rem;
+}
+
+.reel-card__caption {
+    font-size: 0.88rem;
+    color: var(--sage-tint);
+    margin: 0;
+    line-height: 1.45;
+}
+
+@media (max-width: 991.98px) {
+    .reels-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .reels-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reel-card {
+        aspect-ratio: 4 / 5;
+    }
+}
+
+/* ==========================================================================
+   5. Booking & Location (#agendar) — Canopy Close Band
+   ========================================================================== */
+
+.booking-section {
+    background-color: var(--canopy);
+    color: var(--chalk);
+}
+
+.booking-section__title {
+    font-size: clamp(2rem, 3.2vw, 2.85rem);
+    color: var(--chalk);
+    margin: 0 0 1rem;
+}
+
+.booking-section__lead {
+    color: var(--sage-tint);
+    max-width: 52ch;
+    margin: 0 0 2rem;
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--sage-border);
+}
+
+.contact-list__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--sage-border);
+}
+
+.contact-list__icon {
+    color: var(--sage-tint);
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+.contact-list__label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--sage-tint);
+}
+
+.contact-list__value {
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--chalk);
+    text-decoration: none;
+}
+
+.contact-list__value:hover {
+    color: var(--sage-tint);
+    text-decoration: underline;
+}
+
+.booking-form-card {
+    background-color: var(--chalk);
+    color: var(--ink);
+    border-radius: var(--radius-card);
+    padding: clamp(1.5rem, 3vw, 2.4rem);
+    box-shadow: var(--shadow-soft);
+}
+
+.booking-form-card__title {
+    font-size: 1.65rem;
+    margin: 0 0 0.4rem;
+}
+
+.booking-form-card__sub {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+    margin: 0 0 1.5rem;
+}
+
+.form-label-espacio {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+}
+
+.form-control-espacio {
+    width: 100%;
+    background-color: var(--alabaster);
+    color: var(--ink);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-control);
+    padding: 0.75rem 0.95rem;
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+
+.form-control-espacio:focus {
+    background-color: var(--chalk);
+    border-color: var(--leaf);
+    outline: 2px solid rgba(36, 120, 19, 0.22);
+    outline-offset: 0;
+}
+
+.form-control-espacio[aria-invalid="true"] {
+    border-color: #9E2A2B;
+}
+
+.field-error {
+    color: #9E2A2B;
+    font-size: 0.86rem;
+    font-weight: 500;
+    margin-top: 0.35rem;
+}
+
+.wa-preview {
+    background-color: var(--mist);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-control);
+    padding: 0.95rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.wa-preview__label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 0.35rem;
+}
+
+.wa-preview__text {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink);
+    line-height: 1.5;
+}
+
+.booking-fallback {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-control);
+    background-color: var(--mist);
+    border: 1px solid var(--hairline-strong);
+    font-size: 0.92rem;
+}
+
+.booking-fallback a {
+    color: var(--leaf-hover);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Footer & Floating WhatsApp Action
+   ========================================================================== */
+
+.site-footer {
+    background-color: var(--canopy-deep);
+    color: var(--sage-tint);
+    border-top: 1px solid var(--sage-border);
+    padding-block: 2rem;
+    font-size: 0.9rem;
+}
+
+.site-footer a {
+    color: var(--chalk);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    color: var(--sage-tint);
+    text-decoration: underline;
+}
+
+.wa-float {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1020;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background-color: var(--leaf);
+    color: var(--chalk);
+    padding: 0.85rem 1.2rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    box-shadow: 0 14px 28px -8px rgba(14, 41, 21, 0.45);
+    transition: background-color 0.22s var(--ease-out), transform 0.22s var(--ease-out);
+}
+
+.wa-float:hover,
+.wa-float:focus-visible {
+    background-color: var(--leaf-hover);
+    color: var(--chalk);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 575.98px) {
+    .wa-float__label {
+        display: none;
+    }
+
+    .wa-float {
+        padding: 0.9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
