@@ -285,9 +285,9 @@ onBeforeUnmount(() => {
         <section id="inicio" class="hero-split" aria-labelledby="hero-heading">
             <div class="hero-split__grid">
                 <div class="hero-split__content">
-                    <h1 id="hero-heading" class="hero-split__title">Estética facial, spa y ortopedia en manos expertas</h1>
+                    <h1 id="hero-heading" class="hero-split__title">Estética facial, spa y quiropedia en manos expertas</h1>
                     <p class="hero-split__lead">
-                        Cuidado personalizado para la salud de tu piel, el descanso corporal y la recuperación física en el centro de Barquisimeto, bajo la atención directa de Nancy Lucena.
+                        Cuidado personalizado para la salud de tu piel, el descanso corporal y el bienestar de tus pies en el centro de Barquisimeto, bajo la atención directa de Nancy Lucena.
                     </p>
 
                     <div class="hero-booking-bar" role="region" aria-label="Reserva rápida por WhatsApp">
@@ -338,9 +338,9 @@ onBeforeUnmount(() => {
             <div class="container">
                 <div class="section-header">
                     <div>
-                        <h2 id="servicios-heading" class="section-title">Servicios de estética, spa y ortopedia</h2>
+                        <h2 id="servicios-heading" class="section-title">Servicios de estética, spa y quiropedia</h2>
                         <p class="section-desc">
-                            Cada sesión se adapta a tu piel, tu nivel de tensión muscular o tu proceso de recuperación física. Selecciona un área para explorar los tratamientos disponibles.
+                            Cada sesión se adapta a tu piel, tu nivel de tensión muscular o las necesidades de tus pies. Selecciona un área para explorar los tratamientos disponibles.
                         </p>
                     </div>
                     <a href="#agendar" class="btn-espacio btn-espacio--outline">
@@ -350,7 +350,7 @@ onBeforeUnmount(() => {
 
                 <span id="estetica-facial" class="visually-hidden">Estética Facial</span>
                 <span id="masoterapia" class="visually-hidden">Spa y Masoterapia</span>
-                <span id="ortopedia" class="visually-hidden">Ortopedia y Rehabilitación</span>
+                <span id="quiropedia" class="visually-hidden">Quiropedia</span>
 
                 <div class="pillar-tabs" role="tablist" aria-label="Áreas de tratamiento">
                     <button
@@ -418,14 +418,14 @@ onBeforeUnmount(() => {
                 <div class="row align-items-center g-4 lg:g-5">
                     <div class="lg:col-5">
                         <div class="specialist-portrait-frame">
-                            <img src="/images/nancy-portrait.jpg" alt="Nancy Lucena, especialista en estética facial, masoterapia y rehabilitación" class="specialist-portrait-img">
+                            <img src="/images/nancy-portrait.jpg" alt="Nancy Lucena, especialista en estética facial, masoterapia y quiropedia" class="specialist-portrait-img">
                         </div>
                     </div>
 
                     <div class="lg:col-7">
                         <h2 id="especialista-heading" class="specialist-title">Atención directa con Nancy Lucena</h2>
                         <p class="specialist-copy">
-                            La masoterapia es una técnica terapéutica que aplica presión controlada sobre tejidos blandos —músculos, tendones y ligamentos— para aliviar el estrés, disminuir el dolor, favorecer el drenaje linfático, mejorar la circulación y acompañar la rehabilitación postoperatoria. En Espacio Estético integramos ese criterio clínico con el cuidado facial profesional.
+                            La masoterapia es una técnica terapéutica que aplica presión controlada sobre tejidos blandos —músculos, tendones y ligamentos— para aliviar el estrés, disminuir el dolor, favorecer el drenaje linfático y mejorar la circulación. En Espacio Estético integramos ese criterio clínico con la estética facial profesional y la quiropedia para el cuidado integral de tu bienestar.
                         </p>
 
                         <ul class="practice-list">
@@ -443,8 +443,8 @@ onBeforeUnmount(() => {
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg>
                                 <div>
-                                    <span class="practice-list__title">Criterio integral en estética, spa y ortopedia</span>
-                                    <span class="practice-list__desc">Un mismo espacio para renovar la piel del rostro, liberar contracturas y apoyar tu recuperación física.</span>
+                                    <span class="practice-list__title">Criterio integral en estética, spa y quiropedia</span>
+                                    <span class="practice-list__desc">Un mismo espacio para renovar la piel del rostro, liberar tensiones musculares y cuidar la salud de tus pies.</span>
                                 </div>
                             </li>
                             <li class="practice-list__item">
@@ -479,7 +479,7 @@ onBeforeUnmount(() => {
                         <img src="/images/logo.png" :alt="`Avatar de ${clinicInfo.instagramHandle}`" class="ig-profile__avatar">
                         <div>
                             <h2 id="instagram-heading" class="ig-profile__handle">{{ clinicInfo.instagramHandle }}</h2>
-                            <p class="ig-profile__bio">Espacio Estético · Spa · Estética · Ortopedia — Mira nuestros procedimientos reales y Reels en Instagram.</p>
+                            <p class="ig-profile__bio">Espacio Estético · Spa · Estética · Quiropedia — Mira nuestros procedimientos reales y Reels en Instagram.</p>
                         </div>
                     </div>
 
@@ -638,7 +638,7 @@ onBeforeUnmount(() => {
                                         name="notes"
                                         rows="2"
                                         class="form-control-espacio"
-                                        placeholder="Ej. Piel sensible, molestia cervical o día de preferencia"
+                                        placeholder="Ej. Piel sensible, molestia cervical, uña encarnada o día de preferencia"
                                     ></textarea>
                                 </div>
 

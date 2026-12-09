@@ -11,7 +11,7 @@ export const legalDocs = [
             {
                 heading: '1. Titularidad del sitio web',
                 paragraphs: [
-                    `El presente sitio web corresponde a ${clinicInfo.brand} ${clinicInfo.specialist}, centro de estética facial, spa, masoterapia y apoyo en rehabilitación ortopédica con sede en ${clinicInfo.locationAddress}.`,
+                    `El presente sitio web corresponde a ${clinicInfo.brand} ${clinicInfo.specialist}, centro de estética facial, spa, masoterapia y quiropedia con sede en ${clinicInfo.locationAddress}.`,
                     `Canales oficiales de atención directa: WhatsApp ${clinicInfo.whatsappDisplay} e Instagram ${clinicInfo.instagramHandle}.`,
                 ],
             },
@@ -55,7 +55,7 @@ export const legalDocs = [
                     `Si decides iniciar una conversación por WhatsApp (${clinicInfo.whatsappDisplay}) o a través de Instagram (${clinicInfo.instagramHandle}), los datos que compartas voluntariamente se utilizarán exclusivamente para:`,
                 ],
                 items: [
-                    'Responder consultas sobre tratamientos faciales, masoterapia, spa o rehabilitación ortopédica.',
+                    'Responder consultas sobre tratamientos faciales, masoterapia, spa o quiropedia.',
                     'Coordinar, confirmar o reprogramar citas presenciales en Barquisimeto.',
                     'Conocer consideraciones previas relevantes para tu comodidad y seguridad en cabina.',
                 ],
@@ -142,7 +142,7 @@ export const legalDocs = [
             {
                 heading: '3. Evaluación presencial y criterio profesional',
                 paragraphs: [
-                    'Antes de iniciar cualquier protocolo de estética facial, masoterapia, drenaje linfático o terapia manual ortopédica, se realiza una valoración presencial en cabina.',
+                    'Antes de iniciar cualquier protocolo de estética facial, masoterapia, drenaje linfático o quiropedia, se realiza una valoración presencial en cabina.',
                     'Por seguridad del cliente, un procedimiento puede adaptarse o posponerse si existen contraindicaciones cutáneas, musculares o médicas detectadas en la consulta inicial.',
                 ],
             },
