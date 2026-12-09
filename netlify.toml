@@ -1,0 +1,23 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/masoterapist"
+  to = "/#masoterapia"
+  status = 301
+
+[[redirects]]
+  from = "/clear-face"
+  to = "/#estetica-facial"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/#agendar"
+  status = 301
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
