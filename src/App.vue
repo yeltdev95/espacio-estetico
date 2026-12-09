@@ -1,6 +1,9 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
 import { clinicInfo, pillars, reels } from './data/clinic';
+import { legalDocs } from './data/legal';
+import LegalModal from './components/LegalModal.vue';
+import CookieBanner from './components/CookieBanner.vue';
 
 const defaultTreatment = pillars[0].treatments[0].name;
 const currentYear = new Date().getFullYear();
@@ -8,18 +11,25 @@ const currentYear = new Date().getFullYear();
 const mobileMenuOpen = ref(false);
 const mobileMenuToggleRef = ref(null);
 const clientNameRef = ref(null);
+const clientConsentRef = ref(null);
 
 const heroTreatment = ref(defaultTreatment);
 const activePillarId = ref(pillars[0].id);
+
+const legalModalOpen = ref(false);
+const activeLegalDocId = ref('privacidad');
+const cookieSettingsOpen = ref(false);
 
 const form = reactive({
     name: '',
     schedule: 'En la mañana',
     treatment: defaultTreatment,
     notes: '',
+    consent: false,
 });
 
 const nameErrorVisible = ref(false);
+const consentErrorVisible = ref(false);
 const showFallback = ref(false);
 const fallbackUrl = ref(`https://wa.me/${clinicInfo.whatsappNumber}`);
 
@@ -90,17 +100,45 @@ function selectTreatment(treatmentName) {
     }, 350);
 }
 
+function openLegal(docId) {
+    activeLegalDocId.value = docId;
+    legalModalOpen.value = true;
+}
+
+function openCookieSettings() {
+    legalModalOpen.value = false;
+    cookieSettingsOpen.value = true;
+}
+
 function onNameInput() {
     if (form.name.trim().length > 0) {
         nameErrorVisible.value = false;
     }
 }
 
+function onConsentChange() {
+    if (form.consent) {
+        consentErrorVisible.value = false;
+    }
+}
+
 function handleAppointmentSubmit() {
-    if (!form.name.trim()) {
-        nameErrorVisible.value = true;
+    const hasName = Boolean(form.name.trim());
+    const hasConsent = Boolean(form.consent);
+
+    nameErrorVisible.value = !hasName;
+    consentErrorVisible.value = !hasConsent;
+
+    if (!hasName) {
         if (clientNameRef.value) {
             clientNameRef.value.focus();
+        }
+        return;
+    }
+
+    if (!hasConsent) {
+        if (clientConsentRef.value) {
+            clientConsentRef.value.focus();
         }
         return;
     }
@@ -119,6 +157,10 @@ function handleHashNavigation() {
         if (serviciosSection) {
             serviciosSection.scrollIntoView();
         }
+        return;
+    }
+    if (legalDocs.some((doc) => doc.id === hash)) {
+        openLegal(hash);
     }
 }
 
@@ -605,6 +647,30 @@ onBeforeUnmount(() => {
                                     <p id="wa-message-preview" class="wa-preview__text">{{ appointmentMessage }}</p>
                                 </div>
 
+                                <div class="consent-check mb-3">
+                                    <label class="consent-check__label" for="client-consent">
+                                        <input
+                                            ref="clientConsentRef"
+                                            id="client-consent"
+                                            v-model="form.consent"
+                                            type="checkbox"
+                                            class="consent-check__input"
+                                            :aria-invalid="consentErrorVisible ? 'true' : 'false'"
+                                            @change="onConsentChange"
+                                        >
+                                        <span>
+                                            He leído y acepto la
+                                            <button type="button" class="consent-check__link" @click="openLegal('privacidad')">Política de Privacidad</button>
+                                            y los
+                                            <button type="button" class="consent-check__link" @click="openLegal('terminos')">Términos y Condiciones</button>
+                                            para coordinar mi cita por WhatsApp.
+                                        </span>
+                                    </label>
+                                    <div id="client-consent-error" class="field-error" :hidden="!consentErrorVisible">
+                                        Debes aceptar la Política de Privacidad y los Términos para continuar.
+                                    </div>
+                                </div>
+
                                 <button type="submit" class="btn-espacio btn-espacio--primary w-100">
                                     <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
@@ -625,12 +691,39 @@ onBeforeUnmount(() => {
 
     <!-- Footer -->
     <footer class="site-footer">
-        <div class="container d-flex flex-column md:flex-row justify-content-between align-items-center gap-3">
-            <p class="mb-0">© {{ currentYear }} Espacio Estético Nancy Lucena · Barquisimeto, Estado Lara, Venezuela.</p>
-            <div class="d-flex flex-wrap gap-4">
-                <a href="#servicios">Tratamientos</a>
-                <a :href="clinicInfo.instagramReelsUrl" target="_blank" rel="noopener noreferrer">Instagram {{ clinicInfo.instagramHandle }}</a>
-                <a :href="`https://wa.me/${clinicInfo.whatsappNumber}`" target="_blank" rel="noopener noreferrer" class="tabular-nums">WhatsApp {{ clinicInfo.whatsappDisplay }}</a>
+        <div class="container">
+            <div class="site-footer__top d-flex flex-column md:flex-row justify-content-between align-items-start md:align-items-center gap-3">
+                <div>
+                    <p class="site-footer__brand mb-1">{{ clinicInfo.brand }} {{ clinicInfo.specialist }}</p>
+                    <p class="mb-0">{{ clinicInfo.locationAddress }}</p>
+                </div>
+                <div class="d-flex flex-wrap gap-4">
+                    <a href="#servicios">Tratamientos</a>
+                    <a :href="clinicInfo.instagramReelsUrl" target="_blank" rel="noopener noreferrer">Instagram {{ clinicInfo.instagramHandle }}</a>
+                    <a :href="`https://wa.me/${clinicInfo.whatsappNumber}`" target="_blank" rel="noopener noreferrer" class="tabular-nums">WhatsApp {{ clinicInfo.whatsappDisplay }}</a>
+                </div>
+            </div>
+
+            <div class="site-footer__legal d-flex flex-column lg:flex-row justify-content-between align-items-start lg:align-items-center gap-3">
+                <p class="mb-0">© {{ currentYear }} Espacio Estético Nancy Lucena. Todos los derechos reservados. · Desarrollado por Linaresoft.</p>
+                <nav class="site-footer__legal-links" aria-label="Enlaces legales y preferencias">
+                    <button
+                        v-for="doc in legalDocs"
+                        :key="doc.id"
+                        type="button"
+                        class="site-footer__legal-btn"
+                        @click="openLegal(doc.id)"
+                    >
+                        {{ doc.label }}
+                    </button>
+                    <button
+                        type="button"
+                        class="site-footer__legal-btn"
+                        @click="openCookieSettings"
+                    >
+                        Configurar cookies
+                    </button>
+                </nav>
             </div>
         </div>
     </footer>
@@ -642,4 +735,16 @@ onBeforeUnmount(() => {
         </svg>
         <span class="wa-float__label">Pedir cita</span>
     </a>
+
+    <LegalModal
+        v-model="legalModalOpen"
+        v-model:active-doc-id="activeLegalDocId"
+        @open-cookie-settings="openCookieSettings"
+    />
+
+    <CookieBanner
+        :force-open="cookieSettingsOpen"
+        @close="cookieSettingsOpen = false"
+        @open-legal="openLegal"
+    />
 </template>
